@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REVOLUTION STYLE SRL — Strutture, Facciate, Impermeabilizzazioni e Forniture in Legname</title>
+  <meta name="description" content="Impresa specializzata in fondazioni e strutture, rivestimenti e impermeabilizzazioni, finiture edili, fornitura di legname e materiali. Montichiari, Brescia. Sopralluoghi rapidi e capitolati chiari." />
+  <meta name="theme-color" content="#f39a07" />
+  <style>
+    /* ========================================================================
+       Reset & Base
+       ======================================================================== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", sans-serif;
+      background:#fff7ef;
+      color:#121212;
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    :root{
+      --brand:#f39a07;           /* arancione primario (come референс)   */
+      --brand-700:#c77903;
+      --ink:#0f0f12;             /* quasi nero                           */
+      --muted:#6b7280;
+      --panel:#ffffff;
+      --bg:#fff7ef;
+      --dark:#0d0f15;            /* scuro per hero                       */
+      --accent:#ffd28a;
+      --radius:14px;
+      --radius-lg:22px;
+      --shadow:0 10px 30px rgba(16,16,16,.08);
+      --shadow-lg:0 24px 60px rgba(16,16,16,.16);
+      --ring:0 0 0 3px rgba(243,154,7,.36);
+    }
+
+    a{color:var(--brand-700);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .container{width:min(1140px,92vw);margin:0 auto}
+
+    /* ========================================================================
+       Topbar
+       ======================================================================== */
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(140%) blur(6px);
+      background:rgba(255,247,239,.78);
+      border-bottom:1px solid rgba(0,0,0,.06);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:14px;padding:14px 4px;
+    }
+    .brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font-weight:800;letter-spacing:.3px}
+    .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#ffd28a 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),var(--shadow)}
+    .nav a.btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:10px 14px;border-radius:999px;background:#fff;color:#111;
+      border:1px solid rgba(0,0,0,.08);font-weight:600;
+      transition:transform .08s ease, box-shadow .2s ease
+    }
+    .nav a.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+    .cta{background:var(--brand);border-color:transparent !important;box-shadow:0 8px 26px rgba(243,154,7,.38)}
+    .cta:hover{box-shadow:0 12px 30px rgba(243,154,7,.48)}
+
+    /* ========================================================================
+       Hero (фикс: видимость текста в правой панели)
+       ======================================================================== */
+    .hero{
+      margin:22px auto 32px auto;min-height:62vh;border-radius:var(--radius-lg);overflow:hidden;
+      background:
+        radial-gradient(1000px 600px at 10% 110%, rgba(243,154,7,.20), transparent 60%),
+        radial-gradient(1000px 700px at 120% -10%, rgba(243,154,7,.20), transparent 55%),
+        linear-gradient(180deg, #0f1116 0%, #171a22 48%, #1b1f28 100%);
+      color:#f4f5f7;box-shadow:var(--shadow-lg);display:grid;place-items:center
+    }
+    .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:24px;width:min(1120px,92vw);align-items:center;padding:36px 16px 40px}
+    @media (max-width:960px){.hero-grid{grid-template-columns:1fr;gap:18px}}
+
+    .hero .tag{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;background:linear-gradient(180deg,#ffd28a,var(--brand))}
+    .hero h1{font-size:clamp(32px,4.6vw,54px);line-height:1.05;margin:10px 0 12px}
+    .hero .lead{font-size:clamp(15px,1.8vw,18px);color:#d0d4db;max-width:58ch;margin:0 0 20px}
+    .hero .actions{display:flex;gap:12px;margin-top:8px}
+    .hero .actions a{padding:10px 14px;border-radius:999px;font-weight:800;border:1px solid rgba(255,255,255,.18);background:#ffd28a;color:#0e0e0e}
+    .hero .actions a.secondary{background:transparent;color:#f2f2f2;border-color:rgba(255,255,255,.35)}
+    .hero .note{margin-top:12px;color:#b7bbc6;font-size:12.5px}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:12px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+    /* Контрастная правая панель (исправлено) */
+    .hero .panel{
+      background:rgba(6,7,10,.6);          /* гораздо темнее */
+      color:#f3f4f6;                        /* явный светлый текст */
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:16px;padding:18px;
+      backdrop-filter:blur(8px) saturate(130%);
+      box-shadow:inset 0 0 0 1px rgba(0,0,0,.25), 0 10px 28px rgba(0,0,0,.45);
+    }
+    .hero .panel .row{
+      display:flex;gap:12px;align-items:flex-start;
+      padding:12px;border-radius:12px;margin-bottom:10px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.18);
+      color:#f7f8fa;                     /* явный контраст */
+    }
+    .hero .panel .row strong{color:#ffffff}
+    .hero .panel .row:last-child{margin-bottom:0}
+
+    /* ========================================================================
+       Sections
+       ======================================================================== */
+    section{padding:56px 0}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+    .eyebrow{text-transform:uppercase;color:var(--brand-700);font-size:12px;letter-spacing:.4px;font-weight:800}
+    .title{font-size:clamp(24px,3.4vw,36px);line-height:1.15;margin:6px 0 8px;color:var(--ink)}
+    .kicker{color:var(--muted);margin:0;max-width:74ch}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:980px){.grid-3{grid-template-columns:1fr}}
+    .card{background:var(--panel);border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+    .card h3{margin:6px 0 8px}
+    .card p{margin:0 0 10px;color:#2f2f32}
+    .chip{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;padding:6px 10px;background:#fff2d8;border:1px solid #ffdca1;border-radius:999px;color:#8a5600}
+
+    .list{display:grid;gap:12px;margin:12px 0 0}
+    .list .row{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#fffdfa;border:1px dashed #ffdca1}
+    .list .row strong{color:#141414}
+
+    /* ========================================================================
+       Accordion
+       ======================================================================== */
+    .accordion{display:grid;gap:12px}
+    .acc-item{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:12px;overflow:hidden}
+    .acc-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;cursor:pointer;background:linear-gradient(180deg,#ffffff 65%,#fff7e9 100%)}
+    .acc-summary h4{margin:0;font-size:16px}
+    .acc-body{display:none;padding:14px 16px 16px;background:#fff;border-top:1px solid rgba(0,0,0,.06);color:#2e2e2f}
+    .acc-item.open .acc-body{display:block}
+
+    /* ========================================================================
+       Form + Popup
+       ======================================================================== */
+    form{display:grid;gap:12px;margin-top:12px}
+    label{font-weight:700;font-size:14px;color:#151515}
+    input[type="text"],input[type="email"],textarea,select{
+      width:100%;padding:12px;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,.15);font-size:15px;outline:none;transition:box-shadow .2s ease, border-color .2s ease
+    }
+    input:focus,textarea:focus,select:focus{box-shadow:var(--ring);border-color:var(--brand)}
+    textarea{min-height:120px;resize:vertical}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:720px){.form-row{grid-template-columns:1fr}}
+    .submit{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+    .submit button{appearance:none;border:none;cursor:pointer;padding:12px 16px;border-radius:12px;font-weight:900;letter-spacing:.3px;background:var(--brand);box-shadow:0 10px 28px rgba(243,154,7,.36)}
+    .submit .hint{color:var(--muted);font-size:13px}
+
+    .popup{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(0,0,0,.45);padding:24px}
+    .popup.show{display:grid}
+    .popup .dialog{width:min(560px,92vw);background:#fff;border-radius:16px;padding:22px 18px 18px;border:1px solid rgba(0,0,0,.08);box-shadow:var(--shadow-lg)}
+    .dialog h3{margin:4px 0 6px}
+    .dialog p{margin:0 0 10px;color:#2b2b2d}
+    .dialog .ok{display:inline-flex;gap:8px;align-items:center;border:none;cursor:pointer;padding:10px 14px;border-radius:12px;background:var(--brand);font-weight:900}
+
+    /* ========================================================================
+       Footer
+       ======================================================================== */
+    footer{margin-top:44px;padding:28px 0 48px;background:#0f1013;color:#c9cbd2}
+    footer .grid{display:grid;gap:16px;grid-template-columns:1.1fr 1fr}
+    @media (max-width:880px){footer .grid{grid-template-columns:1fr}}
+    .footnote{font-size:13px;color:#9aa0ab;margin-top:8px}
+    .small{font-size:13px;color:#9aa0ab}
+  </style>
+</head>
+<body>
+  <!-- ===================================================================== -->
+  <!-- NAV -->
+  <!-- ===================================================================== -->
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span>REVOLUTION STYLE SRL</span>
+      </div>
+      <nav style="display:flex;gap:8px;align-items:center">
+        <a class="btn" href="#chi-siamo">Chi Siamo</a>
+        <a class="btn" href="#servizi">Servizi</a>
+        <a class="btn" href="#processo">Processo</a>
+        <a class="btn cta" href="#contatti">Contattaci</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO (текст справа теперь читаемый) -->
+  <!-- ===================================================================== -->
+  <section class="hero" id="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="tag">Specialty Trade Contractors</span>
+        <h1>Strutture solide, facciate sicure, <span style="color:#ffd28a">finiture impeccabili</span>.</h1>
+        <p class="lead">
+          Dal plinto alla finitura: fondazioni e opere strutturali, rivestimenti e impermeabilizzazioni, cartongesso, pitture e pavimentazioni,
+          insieme alla <strong>fornitura in legname e materiali</strong> per imprese e privati. A Montichiari coordiniamo
+          squadre certificate e logistica di cantiere con capitolati chiari, cronoprogrammi misurabili e sicurezza al primo posto.
+        </p>
+        <div class="actions">
+          <a href="#contatti">Richiedi sopralluogo</a>
+          <a class="secondary" href="#servizi">Vedi i servizi</a>
+        </div>
+        <p class="note">Direzione lavori in collaborazione con progettisti • Piani POS e DVR su richiesta • Tracciabilità materiali con DDT</p>
+        <div class="badges">
+          <span class="badge">#Foundation</span>
+          <span class="badge">#Waterproofing</span>
+          <span class="badge">#Finishing</span>
+          <span class="badge">#TimberSupply</span>
+        </div>
+      </div>
+      <div class="panel" aria-label="Punti di valore">
+        <div class="row"><strong>Capitolati trasparenti:</strong> voci chiare, metrature verificate e prezzi unitari concordati.</div>
+        <div class="row"><strong>Controllo tempi:</strong> cronoprogramma con milestone e SAL, comunicazioni settimanali.</div>
+        <div class="row"><strong>Tracciabilità materiali:</strong> legname certificato, marcature CE e DDT archiviati.</div>
+        <div class="row"><strong>Sicurezza in cantiere:</strong> procedure e DPI conformi, squadra formata e assicurata.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CHI SIAMO -->
+  <!-- ===================================================================== -->
+  <section id="chi-siamo">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Dal 2016 a servizio dell’edilizia</div>
+          <h2 class="title">Chi siamo: impresa specializzata con anima tecnica.</h2>
+          <p class="kicker">
+            Operiamo come <strong>Other Specialty Trade Contractors</strong>, con focus su
+            <em>Foundation, Structure & Building Exterior</em>, finiture interne e distribuzione materiali.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <p>
+          Siamo nati come squadra di carpenteria e impermeabilizzazioni. Oggi coordiniamo
+          squadre dedicate alle opere strutturali, facciate e finiture, integrando <strong>fornitura
+          di legname e altri materiali da costruzione</strong> per garantire continuità al cronoprogramma.
+        </p>
+        <p>
+          Lavoriamo con capitolati dettagliati, rilievi condivisi e computi metrici trasparenti.
+          Ogni cantiere ha un responsabile unico che aggiorna committente e progettista con report fotografici e SAL.
+        </p>
+        <p>
+          Per le finiture impieghiamo sistemi certificati (cartongesso, isolanti termoacustici, cicli pittorici) e posatori qualificati.
+          Sulle coperture adottiamo membrane e barriere vapore con collaudi di tenuta.
+        </p>
+        <p>
+          La nostra logistica interna gestisce <strong>legname classificato</strong>, pannellature, isolanti,
+          impermeabilizzanti, sistemi a secco e ferramenta: un unico referente riduce tempi e errori.
+        </p>
+        <p>
+          Obiettivo: <strong>cantieri ordinati, scelte documentate e consegne puntuali</strong>, perché la qualità si misura nei dettagli e nella durata nel tempo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SERVIZI (3 blocchi x 3 frasi) -->
+  <!-- ===================================================================== -->
+  <section id="servizi">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Cosa realizziamo</div>
+          <h2 class="title">Dalle fondazioni alla mano di finitura.</h2>
+          <p class="kicker">Tre linee operative integrate per tempi certi e qualità controllata.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="chip">Strutture & Facciate</span>
+          <h3>Fondazioni, strutture, rivestimenti esterni e impermeabilizzazioni</h3>
+          <p>Plinti, travi, cordoli e rinforzi; carpenteria, posa ancoraggi e sistemi di contenimento con verifiche in opera.</p>
+          <p>Facciate ventilate, cappotti e protezioni dagli agenti atmosferici con cicli certificati e dettagli corretti.</p>
+          <p>Impermeabilizzazioni di coperture e terrazze con membrane, risvolti e prove di tenuta documentate.</p>
+        </div>
+
+        <div class="card">
+          <span class="chip">Finiture</span>
+          <h3>Cartongesso, isolanti, pitture e pavimenti</h3>
+          <p>Sistemi a secco (pareti, contropareti, controsoffitti), integrazione impianti e prestazioni acustiche.</p>
+          <p>Rasature, primer e cicli pittorici; posa pavimenti LVT/laminati e battiscopa con giunti e profili.</p>
+          <p>Consegna ambienti pronti all’uso con check-list finiture e correzione puntuale delle snag list.</p>
+        </div>
+
+        <div class="card">
+          <span class="chip">Forniture</span>
+          <h3>Legname e materiali da costruzione (ingrosso)</h3>
+          <p>Travi, morali, pannelli e tavolame con classificazione, origine e trattamenti tracciati.</p>
+          <p>Isolanti, membrane, cartongesso, profili, fissaggi e ferramenta con DDT e schede tecniche.</p>
+          <p>Programmazione consegne in cantiere, gestione resi e sostituzioni per evitare fermi lavori.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- Vantaggi -->
+  <!-- ===================================================================== -->
+  <section id="vantaggi">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Perché sceglierci</div>
+          <h2 class="title">Valore misurabile in cantiere.</h2>
+          <p class="kicker">Riduciamo imprevisti con metodo e documentazione.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Capitolati e computi chiari</h3>
+          <p>Rilievo metrico congiunto, tavole di dettaglio e prezzi unitari; niente voci ambigue.</p>
+          <p>Ogni variante produce aggiornamento di SAL e cronoprogramma.</p>
+        </div>
+        <div class="card">
+          <h3>Qualità verificata</h3>
+          <p>Check-list per ogni fase: sottofondi, fissaggi, giunti, sigillature e finiture.</p>
+          <p>Collaudi di tenuta su coperture e relazioni fotografiche condivise.</p>
+        </div>
+        <div class="card">
+          <h3>Unico referente materiali</h3>
+          <p>Forniture sincronizzate con le lavorazioni; riduzione tempi di attesa e rotture di stock.</p>
+          <p>DDT archiviati e schede prodotto disponibili al direttore lavori.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- Missione / Obiettivi -->
+  <!-- ===================================================================== -->
+  <section id="missione">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Il nostro perché</div>
+          <h2 class="title">Costruire meglio, durare di più.</h2>
+          <p class="kicker">Sicurezza, efficienza e durabilità sono scelte quotidiane, non parole.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <ul class="list" style="margin-top:0">
+          <li class="row"><strong>Sicurezza prima:</strong> formazione costante e DPI adeguati, piani operativi su richiesta.</li>
+          <li class="row"><strong>Efficienza documentata:</strong> milestone, SAL e report settimanali per tenere il cantiere sotto controllo.</li>
+          <li class="row"><strong>Durabilità:</strong> dettagli costruttivi corretti e materiali adatti all’ambiente d’uso.</li>
+          <li class="row"><strong>Sostenibilità:</strong> riduzione sprechi, selezione fornitori e recupero imballi dove possibile.</li>
+          <li class="row"><strong>Trasparenza:</strong> quando una soluzione non conviene, proponiamo alternative motivate.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- Processo -->
+  <!-- ===================================================================== -->
+  <section id="processo">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Dal preventivo al collaudo</div>
+          <h2 class="title">Processo in tre passi, senza sorprese.</h2>
+          <p class="kicker">Analisi, esecuzione e consegna: ogni fase ha i suoi controlli.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="chip">Passo 1</span>
+          <h3>Sopralluogo & computo</h3>
+          <p>Rilievo e verifica preliminare, selezione dei sistemi costruttivi e materiali.</p>
+          <p>Capitolato con tempi, prezzi unitari e cronoprogramma condiviso.</p>
+          <p>Opzione fornitura materiali integrata per ridurre i passaggi.</p>
+        </div>
+        <div class="card">
+          <span class="chip">Passo 2</span>
+          <h3>Esecuzione & controlli</h3>
+          <p>Squadre specializzate per strutture, facciate, impermeabilizzazioni e finiture.</p>
+          <p>Check-list di fase, foto, prove di tenuta e aggiornamento SAL.</p>
+          <p>Coordinamento con DL e imprese impiantistiche per evitare interferenze.</p>
+        </div>
+        <div class="card">
+          <span class="chip">Passo 3</span>
+          <h3>Consegna & collaudo</h3>
+          <p>Chiusura snag list, pulizia e consegna documentazione (DDT, schede, certificazioni).</p>
+          <p>Assistenza post consegna e manutenzioni programmate dove necessario.</p>
+          <p>Fatturazione allineata ai SAL approvati.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- Contatti: Modulo + Accordion + Popup -->
+  <!-- ===================================================================== -->
+  <section id="contatti">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Parliamo del tuo progetto</div>
+          <h2 class="title">Richiedi un preventivo o un sopralluogo.</h2>
+          <p class="kicker">Menu a discesa per indirizzare subito il reparto corretto.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="grid-column:span 2">
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div>
+                <label for="nome">Nome e cognome</label>
+                <input id="nome" name="nome" type="text" placeholder="Es. Andrea Bianchi" required>
+              </div>
+              <div>
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" placeholder="esempio@dominio.it" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="settore">Reparto</label>
+                <select id="settore" name="settore" required>
+                  <option value="">Seleziona…</option>
+                  <option value="strutture">Strutture & Fondazioni</option>
+                  <option value="facciate">Facciate & Impermeabilizzazioni</option>
+                  <option value="finiture">Finiture (cartongesso, pitture, pavimenti)</option>
+                  <option value="forniture">Fornitura legname & materiali</option>
+                </select>
+              </div>
+              <div>
+                <label for="urgenza">Urgenza</label>
+                <select id="urgenza" name="urgenza" required>
+                  <option value="">Seleziona…</option>
+                  <option value="standard">Standard (entro 7–14 gg)</option>
+                  <option value="rapida">Rapida (entro 72h)</option>
+                  <option value="programmata">Programmabile (oltre 14 gg)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="localita">Località cantiere</label>
+                <input id="localita" name="localita" type="text" placeholder="Comune e indirizzo">
+              </div>
+              <div>
+                <label for="metrature">Metrature indicative</label>
+                <input id="metrature" name="metrature" type="text" placeholder="Es. 180 m² cappotto; 120 m² cartongesso">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="forniture">Necessità di fornitura materiali</label>
+                <select id="forniture" name="forniture" required>
+                  <option value="">Seleziona…</option>
+                  <option value="completa">Completa (gestiamo noi approvvigionamenti)</option>
+                  <option value="parziale">Parziale (alcuni materiali a carico cliente)</option>
+                  <option value="nessuna">Nessuna (solo posa)</option>
+                </select>
+              </div>
+              <div>
+                <label for="quando">Quando iniziare</label>
+                <select id="quando" name="quando" required>
+                  <option value="">Seleziona…</option>
+                  <option value="subito">Subito (compatibilmente con slot)</option>
+                  <option value="1mese">Entro 1 mese</option>
+                  <option value="3mesi">Entro 3 mesi</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="messaggio">Note progettuali / capitolato</label>
+              <textarea id="messaggio" name="messaggio" placeholder="Descrivi le lavorazioni, allega riferimenti a capitolato e vincoli di cantiere."></textarea>
+            </div>
+
+            <div class="submit">
+              <button type="submit">Invia richiesta</button>
+              <span class="hint">Con l’invio accetti di essere ricontattato via e-mail per informazioni e preventivo.</span>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <div class="eyebrow">Indicazioni rapide</div>
+          <h3 style="margin-top:6px">Prima di inviare</h3>
+
+          <div class="accordion" id="accordion">
+            <div class="acc-item">
+              <div class="acc-summary" data-acc>
+                <h4>Strutture & fondazioni: cosa serve</h4><span>+</span>
+              </div>
+              <div class="acc-body">
+                <p>Indica geologia disponibile, eventuali relazioni strutturali e accessi cantiere. Specifica plinti, travi, cordoli e vincoli temporali.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <div class="acc-summary" data-acc>
+                <h4>Facciate & impermeabilizzazioni</h4><span>+</span>
+              </div>
+              <div class="acc-body">
+                <p>Segnala superfici, esposizione, stratigrafie e criticità (ponti termici, ristagni). Foto utili riducono i sopralluoghi.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <div class="acc-summary" data-acc>
+                <h4>Finiture interne</h4><span>+</span>
+              </div>
+              <div class="acc-body">
+                <p>Per cartongesso e pitture: indicare altezza, resistenza richiesta, cicli desiderati. Per pavimenti: sottofondo e formato doghe/lastre.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <div class="acc-summary" data-acc>
+                <h4>Fornitura in legname</h4><span>+</span>
+              </div>
+              <div class="acc-body">
+                <p>Specifica essenze, sezioni, classi, trattamenti e lunghezze. Indica il piano di consegne e le tolleranze accettate.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- Footer: contatti obbligatori -->
+  <!-- ===================================================================== -->
+  <footer>
+    <div class="container">
+      <div class="grid">
+        <div>
+          <div class="brand" style="color:#fff;gap:10px">
+            <span class="logo" aria-hidden="true"></span>
+            <span>REVOLUTION STYLE SRL</span>
+          </div>
+          <p class="footnote">
+            Specialty Trade Contractors • Fondazioni e strutture • Facciate & impermeabilizzazioni • Finiture • Forniture in legname e materiali.
+          </p>
+        </div>
+        <div>
+          <h3 style="margin:6px 0 8px">Contatti</h3>
+          <p class="small">
+            Indirizzo: <strong>VIA GIOVANNI ANTONIO POLI 102, 25018 MONTICHIARI</strong><br>
+            E-mail: <a href="mailto:andres@revolutionstyle.org" style="color:#ffd28a">andres@revolutionstyle.org</a>
+          </p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:16px">© <span id="y"></span> REVOLUTION STYLE SRL — Tutti i diritti riservati.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- POPUP -->
+  <!-- ===================================================================== -->
+  <div class="popup" id="popup">
+    <div class="dialog" role="dialog" aria-labelledby="popup-title" aria-modal="true">
+      <h3 id="popup-title">Messaggio inviato ✅</h3>
+      <p>Grazie! La tua richiesta è stata ricevuta. Ti risponderemo entro un giorno lavorativo all’indirizzo indicato.</p>
+      <button class="ok" id="popup-ok">Ottimo, a presto</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- Script -->
+  <!-- ===================================================================== -->
+  <script>
+    // anno
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // accordion
+    document.querySelectorAll('[data-acc]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        const item = this.closest('.acc-item');
+        const open = item.classList.contains('open');
+        document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+        if(!open) item.classList.add('open');
+      });
+    });
+
+    // form + popup
+    const form = document.getElementById('contact-form');
+    const popup = document.getElementById('popup');
+    const ok = document.getElementById('popup-ok');
+
+    function showPopup(){ popup.classList.add('show'); ok.focus(); }
+    function hidePopup(){ popup.classList.remove('show'); }
+
+    ok.addEventListener('click', hidePopup);
+    popup.addEventListener('click', e => { if(e.target === popup) hidePopup(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && popup.classList.contains('show')) hidePopup(); });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const required = ['nome','email','settore','urgenza','forniture','quando'];
+      let invalid = [];
+      required.forEach(id => {
+        const el = form.querySelector('#'+id);
+        const val = (el.value || '').trim();
+        if(!val || (id==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val))) invalid.push(el);
+      });
+      if(invalid.length){
+        invalid.forEach(el => {
+          el.style.borderColor = '#e11d48';
+          setTimeout(() => el.style.borderColor = 'rgba(0,0,0,.15)', 1400);
+        });
+        return;
+      }
+
+      // Здесь можно отправить fetch/POST на ваш backend.
+      showPopup();
+      form.reset();
+    });
+  </script>
+</body>
+</html>
